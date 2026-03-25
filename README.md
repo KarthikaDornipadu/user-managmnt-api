@@ -1,20 +1,29 @@
 # 🚀 User Management REST API
 
-A **User Management REST API** built using **Node.js and Express** that supports **CRUD operations**, **search**, and **sorting** functionality.
-This project was developed as part of the **BuyerForeSight Backend Engineer Assignment**.
+This project is a User Management REST API built using Node.js and Express.
+It allows users to view, search, add, update, and delete user data.
+The data is stored in a JSON file, and the API is deployed using Render for live access.
+
+---
+
+# 🌐 Live API
+
+Base URL:
+
+https://user-management-api-9jpr.onrender.com
 
 ---
 
 # 📌 Features
 
-✅ Get all users
-✅ Search users by name
-✅ Sort users (ascending/descending)
-✅ Get user by ID
-✅ Create new user
-✅ Update existing user
-✅ Delete user
-✅ JSON file as database
+* Get all users
+* Search users
+* Sort users
+* Get user by ID
+* Create new user
+* Update user
+* Delete user
+* JSON file storage
 
 ---
 
@@ -22,8 +31,8 @@ This project was developed as part of the **BuyerForeSight Backend Engineer Assi
 
 * Node.js
 * Express.js
+* JSON File Storage
 * CORS
-* JSON File (Data Storage)
 
 ---
 
@@ -35,39 +44,38 @@ user-management-api
 ├── server.js
 ├── users.json
 ├── package.json
-├── package-lock.json
 └── README.md
 ```
 
 ---
 
-# ⚙️ Installation & Setup
+# ⚙️ Installation
 
-### 1. Clone Repository
+Clone repository
 
 ```
 git clone https://github.com/your-username/user-management-api.git
 ```
 
-### 2. Navigate to Project
+Navigate to project
 
 ```
 cd user-management-api
 ```
 
-### 3. Install Dependencies
+Install dependencies
 
 ```
 npm install
 ```
 
-### 4. Run Server
+Run server
 
 ```
 npx nodemon server.js
 ```
 
-Server will start at:
+Server runs on:
 
 ```
 http://localhost:5000
@@ -75,124 +83,168 @@ http://localhost:5000
 
 ---
 
-# 📡 API Endpoints
+# 📡 API Endpoints & How to See Output
 
-## Get All Users
+## 1. Get All Users
+
+### Endpoint
 
 ```
 GET /users
 ```
 
-Example:
+### Live URL
 
-```
-http://localhost:5000/users
-```
+https://user-management-api-9jpr.onrender.com/users
 
----
-
-## Search Users
-
-```
-GET /users?search=Leanne
-```
-
-Example:
-
-```
-http://localhost:5000/users?search=Leanne
-```
-
----
-
-## Sort Users
-
-```
-GET /users?sort=name&order=asc
-```
-
-Example:
-
-```
-http://localhost:5000/users?sort=name&order=asc
-```
-
----
-
-## Get User by ID
-
-```
-GET /users/:id
-```
-
-Example:
-
-```
-http://localhost:5000/users/1
-```
-
----
-
-## Create User
-
-```
-POST /users
-```
-
-Example Body:
-
-```
-{
-  "name": "Karthika",
-  "email": "karthika@gmail.com",
-  "phone": "9999999999",
-  "company": "BuyerForeSight"
-}
-```
-
----
-
-## Update User
-
-```
-PUT /users/:id
-```
-
----
-
-## Delete User
-
-```
-DELETE /users/:id
-```
-
----
-
-# 📊 Example Response
+### Output Example
 
 ```
 [
-  {
-    "id": 1,
-    "name": "Leanne Graham",
-    "email": "leanne@gmail.com",
-    "phone": "1234567890",
-    "company": "ABC Pvt Ltd"
-  }
+ {
+   "id": 1,
+   "name": "Leanne Graham",
+   "email": "leanne@gmail.com",
+   "phone": "1234567890",
+   "company": "ABC Pvt Ltd"
+ }
 ]
 ```
 
 ---
 
-# 🎯 Assignment Requirements Covered
+## 2. Search Users
 
-✔ GET /users
-✔ GET /users/:id
-✔ POST /users
-✔ PUT /users/:id
-✔ DELETE /users/:id
-✔ Search functionality
-✔ Sorting functionality
+### Endpoint
+
+```
+GET /users?search=Leanne
+```
+
+### Live URL
+
+https://user-management-api-9jpr.onrender.com/users?search=Leanne
+
+### Output
+
+Returns filtered user list
+
+---
+
+## 3. Sort Users
+
+### Endpoint
+
+```
+GET /users?sort=name&order=asc
+```
+
+### Live URL
+
+https://user-management-api-9jpr.onrender.com/users?sort=name&order=asc
+
+---
+
+## 4. Get User By ID
+
+### Endpoint
+
+```
+GET /users/:id
+```
+
+### Example
+
+https://user-management-api-9jpr.onrender.com/users/1
+
+---
+
+# ➕ Add New User (POST)
+
+To add a new user, use **Postman** or **Thunder Client**
+
+### Endpoint
+
+```
+POST /users
+```
+
+### URL
+
+https://user-management-api-9jpr.onrender.com/users
+
+### Request Body
+
+```
+{
+ "name": "Karthika",
+ "email": "karthika@gmail.com",
+ "phone": "9999999999",
+ "company": "BuyerForeSight"
+}
+```
+
+### Output
+
+```
+{
+ "id": 1742900000000,
+ "name": "Karthika",
+ "email": "karthika@gmail.com",
+ "phone": "9999999999",
+ "company": "BuyerForeSight"
+}
+```
+
+---
+
+# ✏️ Update User
+
+```
+PUT /users/:id
+```
+
+Example:
+
+```
+https://user-management-api-9jpr.onrender.com/users/1
+```
+
+---
+
+# ❌ Delete User
+
+```
+DELETE /users/:id
+```
+
+Example:
+
+```
+https://user-management-api-9jpr.onrender.com/users/1
+```
+
+---
+
+# ✅ Assignment Requirements Covered
+
+* GET /users
+* GET /users/:id
+* POST /users
+* PUT /users/:id
+* DELETE /users/:id
+* Search
+* Sort
+
+---
+
+# 🚀 Deployment
+
+Backend deployed using **Render**
+
+Live API:
+
+https://user-management-api-9jpr.onrender.com/users
 
 ---
 
@@ -200,4 +252,7 @@ DELETE /users/:id
 
 D Karthika
 
+
 ---
+
+
